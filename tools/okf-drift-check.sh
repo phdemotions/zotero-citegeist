@@ -20,8 +20,9 @@ fi
 
 HEAD=$(gh api 'repos/open-knowledge-format/open-knowledge-format/commits?path=SPEC.md&per_page=1' \
   --jq '.[0].sha' 2>/dev/null)
-if [ -z "${HEAD:-}" ]; then
-  echo "ERROR: could not fetch upstream HEAD (gh auth / network?)"; exit 2
+# gh prints an error's JSON body on stdout, so only a SHA counts as an answer.
+if [[ ! "$HEAD" =~ ^[a-f0-9]{40}$ ]]; then
+  echo "ERROR: could not fetch upstream HEAD (gh auth, network, or the repo moved?)"; exit 2
 fi
 
 if [ "$REVIEWED" = "$HEAD" ]; then
