@@ -5,8 +5,8 @@
 # schedule), runs NO build, and burns ~seconds/day. Approved by Josh for citegeist in the
 # 2026-06-15 session; mirrors ME2's okf-watch pattern.
 #
-# It diffs the upstream OKF spec (GoogleCloudPlatform/knowledge-catalog okf/SPEC.md) against
-# our pinned commit and opens/updates ONE tracking issue when they diverge. It NEVER re-pins —
+# It diffs the upstream OKF spec (open-knowledge-format/open-knowledge-format SPEC.md) against
+# our last reviewed commit and opens/updates ONE tracking issue when they diverge. It NEVER re-pins —
 # a human reads the diff and bumps the pin deliberately (chasing an unstable v0.1 draft live is
 # the opposite of future-proofing). See docs/STANDARDS.md -> "Tracking upstream".
 name: OKF upstream watch
@@ -53,13 +53,13 @@ jobs:
         run: |
           title="OKF upstream drift — review + bump pin"
           {
-            echo "The pinned OKF spec has moved upstream. **Review the diff and bump the pin deliberately — do not auto-follow.**"
+            echo "The OKF spec has moved past the last commit we reviewed. **Review the diff, then record the reviewed commit. Bump the pin only to adopt a new version.**"
             echo
             echo '```'
             printf '%s\n' "$REPORT"
             echo '```'
             echo
-            echo "Process: \`docs/STANDARDS.md\` -> \"Tracking upstream\". Bump the pin in \`docs/STANDARDS.md\` + the canonical \`~/developer/docs/standards/okf-adoption.md\` once reviewed."
+            echo "Process: \`docs/STANDARDS.md\` -> \"Tracking upstream\". Set the last reviewed commit in \`docs/STANDARDS.md\` + the canonical \`~/developer/docs/standards/okf-adoption.md\` once reviewed."
           } > /tmp/okf-issue.md
           existing=$(gh issue list --state open --json number,title \
             --jq ".[] | select(.title==\"$title\") | .number" | head -1)
