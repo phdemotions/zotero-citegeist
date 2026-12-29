@@ -18,10 +18,12 @@ file is the explicit, pinned conformance statement for the plugin.
 > This file is Citegeist's per-product instance + bundle conformance; the pin below
 > **mirrors** the canonical `okf_pin` — re-pin there first, then here.
 
-- **Spec:** Open Knowledge Format — `GoogleCloudPlatform/knowledge-catalog` → `okf/SPEC.md`
+- **Pinned spec:** Open Knowledge Format — `GoogleCloudPlatform/knowledge-catalog` → `okf/SPEC.md`, frozen since 2026-08-21
 - **Version:** `0.1` (Draft)
 - **Pinned commit:** `ee67a5ca27044ebe7c38385f5b6cffc2305a9c1a` (2026-06-12)
 - **Retrieved:** 2026-06-15
+- **Live spec:** `open-knowledge-format/open-knowledge-format` → `SPEC.md`
+- **Last reviewed commit:** `527e81aff55992be21507e97004286789126f88c` in the live repo (v0.3, reviewed 2026-12-21, not adopted)
 - OKF is a **draft, actively-changing** spec. We pin a commit and re-check upstream
   on a schedule — never silently track `main`. Chasing an unstable draft is the
   opposite of future-proofing.
@@ -66,14 +68,14 @@ Not centrally registered — add types freely; consumers tolerate unknowns.
 
 1. The **pinned commit** above is the baseline; we conform to exactly that.
 2. **Drift check** — `npm run okf:drift` (`bash tools/okf-drift-check.sh`) compares
-   upstream HEAD of `okf/SPEC.md` to the pin (exit `3` = drift). On the monthly
-   review (alongside the dependency audit), run it; on drift: read the diff →
-   update conforming docs → re-pin (canonical `okf-adoption.md` first, then here)
-   → log it. **Never auto-follow `main`.**
+   upstream HEAD of the live `SPEC.md` to the last reviewed commit (exit `3` = drift).
+   On the monthly review (alongside the dependency audit), run it; on drift: read the
+   diff → set the last reviewed commit (canonical `okf-adoption.md` first, then here)
+   → log it. Re-pin only to adopt a new version. **Never auto-follow `main`.**
 3. **Conformance** — `npm run okf:check` (`bash tools/okf-check.sh`) asserts every
    bundle doc has a non-empty `type` and the catalog declares `okf_version`.
 4. Treat OKF as a **dependency**: re-pin deliberately, exactly like a package bump.
 
 ## Citations
 
-1. OKF specification — https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md
+1. OKF specification — https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/ee67a5ca27044ebe7c38385f5b6cffc2305a9c1a/okf/SPEC.md
